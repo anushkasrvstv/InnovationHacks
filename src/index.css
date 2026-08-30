@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  /* IDE workspace theme tokens */
+  --bg-base: 220 13% 8%;        /* Very dark charcoal gray */
+  --bg-surface: 220 13% 12%;    /* Medium IDE gray */
+  --bg-panel: 220 13% 14%;      /* Secondary panel gray */
+  --bg-active: 220 13% 18%;     /* Active item/tab gray */
+  
+  --border-dim: 220 10% 16%;    /* Tab and border lines */
+  --border-bright: 220 10% 24%; /* High-contrast lines */
+
+  --text-primary: 220 10% 90%;  /* Primary body text */
+  --text-secondary: 220 8% 65%; /* Secondary details */
+  --text-dim: 220 5% 45%;       /* Monospace metadata labels */
+
+  /* Muted Accent: Dusty Terracotta / Clay */
+  --accent: 20 45% 54%;         /* Clay terracotta (#c46d43) */
+  --accent-foreground: 220 13% 10%;
+  --accent-light: 20 40% 16%;
+
+  /* Git-diff style status colors */
+  --status-done: 142 35% 42%;      /* Muted green */
+  --status-progress: 210 42% 52%;  /* Muted blue */
+  --status-review: 38 48% 50%;     /* Muted amber/yellow */
+  --status-blocked: 0 45% 48%;     /* Muted rust-red */
+}
+
+@theme {
+  --font-sans: "Inter", "system-ui", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", monospace;
+
+  --color-bgbase: hsl(var(--bg-base));
+  --color-bgsurface: hsl(var(--bg-surface));
+  --color-bgpanel: hsl(var(--bg-panel));
+  --color-bgactive: hsl(var(--bg-active));
+  
+  --color-borderdim: hsl(var(--border-dim));
+  --color-borderbright: hsl(var(--border-bright));
+  
+  --color-textprimary: hsl(var(--text-primary));
+  --color-textsecondary: hsl(var(--text-secondary));
+  --color-textdim: hsl(var(--text-dim));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-light: hsl(var(--accent-light));
+
+  --color-status-done: hsl(var(--status-done));
+  --color-status-progress: hsl(var(--status-progress));
+  --color-status-review: hsl(var(--status-review));
+  --color-status-blocked: hsl(var(--status-blocked));
+}
+
+@utility skeleton-pulse {
+  animation: skeleton-shimmer 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@utility cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+body {
+  @apply bg-bgbase text-textprimary font-sans antialiased selection:bg-accent/30 overflow-x-hidden;
+}
+
+/* High visibility focus outlines for accessibility */
+:focus-visible {
+  @apply outline-hidden ring-1 ring-accent ring-offset-2 ring-offset-bgbase;
+}
+
+/* Custom Scrollbar for IDE aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-base));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-bright));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}
+
+/* Terminal streaming blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Custom skeleton pulse animation */
+@keyframes skeleton-shimmer {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Custom progress-ring animation */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
